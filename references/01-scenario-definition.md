@@ -9,10 +9,12 @@ Define when this skill should run and what success means.
 Use this skill for:
 
 ```text
-fixed-format Excel calculator -> UrhoX interactive tool
+user-provided fixed-format Excel calculator -> UrhoX interactive web tool
 ```
 
 The source workbook is not a free-form spreadsheet. It is a calculator authored in Excel, with explicit user inputs, formula logic, user-visible outputs, and optional validation cases.
+
+The workbook is provided by the user at invocation time. The GitHub repository is only the skill package: instructions, templates, and helper scripts. Do not expect the user's actual calculator workbook to live in GitHub.
 
 ## User Intent
 
@@ -34,6 +36,7 @@ Trigger this skill whenever the user's goal is to create a calculator-like tool 
 ## In Scope
 
 - Fixed-format `.xlsx` calculator workbooks.
+- Runtime workbook upload or file input supplied by the user.
 - Explicit input zone in columns `A:C`.
 - Formula and intermediate calculation zone in columns `D:G`.
 - Explicit output zone in columns `H:Z`.
@@ -53,6 +56,7 @@ Trigger this skill whenever the user's goal is to create a calculator-like tool 
 
 A run is successful only when:
 
+- the user-provided workbook is available to the conversion job;
 - the workbook follows the input protocol;
 - a calculator model is produced;
 - an UrhoX interactive tool is generated;

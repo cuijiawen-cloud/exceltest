@@ -27,6 +27,8 @@ Use `refresh_on_invocation` by default:
 
 Do not write generated calculator artifacts back into the skill repository during normal invocation.
 
+Do not read the user's source Excel workbook from the skill repository. The workbook must come from the current user request, upload, or job input path.
+
 Use a separate job workspace:
 
 ```text
@@ -70,6 +72,26 @@ Field notes:
 - `formula_strategy`: `auto`, `engine`, or `manual_small_only`.
 - `theme`: Maker theme token or style preset.
 - `locale`: display locale; workbook `Meta.locale` wins when present.
+
+## Skill Repo vs User Workbook
+
+The GitHub repository provides:
+
+```text
+SKILL.md
+manifest.json
+references/
+assets/excel-template/
+scripts/
+```
+
+The user request provides:
+
+```text
+input/calculator.xlsx
+```
+
+Templates in `assets/excel-template/` are only blank structure examples. They are not the user's calculator.
 
 ## Response Shape
 

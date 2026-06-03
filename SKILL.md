@@ -1,21 +1,23 @@
 ---
 name: taptapmaker-excel-calculator
-description: Convert fixed-format Excel calculator workbooks into UrhoX interactive tools through TapTapMaker. Use when the user says they want to make a calculator, build a calculator from Excel, convert an Excel calculator into an UrhoX interactive tool, web page, or Maker tool, or provides an Excel workbook with explicit inputs, calculation formulas, outputs, and validation cases.
+description: Convert user-provided fixed-format Excel calculator workbooks into UrhoX interactive web tools through TapTapMaker. Use when the user says they want to make a calculator, build a calculator from Excel, convert an Excel calculator into an UrhoX interactive tool, web page, or Maker tool, or provides an Excel workbook with explicit inputs, calculation formulas, outputs, and validation cases.
 ---
 
 # TapTapMaker Excel Calculator
 
 ## Goal
 
-Convert a fixed-format Excel calculator into an UrhoX interactive tool while preserving the workbook's calculation behavior.
+Convert a user-provided fixed-format Excel calculator into an UrhoX interactive web tool while preserving the workbook's calculation behavior.
 
 This skill is intentionally not a general "any Excel to UrhoX" converter. It works best when the workbook follows the six-step contract below.
+
+The source Excel workbook is supplied by the user at invocation time. The GitHub repository contains the skill instructions, templates, and helper scripts only; it should not contain the user's calculator workbook.
 
 ## Six-Step Workflow
 
 1. Define the scenario.
    - Read `references/01-scenario-definition.md`.
-   - Confirm the task is a fixed-format Excel calculator to UrhoX interactive tool conversion.
+   - Confirm the task is a user-provided fixed-format Excel calculator to UrhoX interactive web tool conversion.
 
 2. Validate the input protocol.
    - Read `references/02-excel-input-protocol.md`.
