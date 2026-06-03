@@ -1,0 +1,8 @@
+key,value
+title,示例计算器
+slug,example-calculator
+description,把固定格式 Excel 转成网页计算器的示例
+author,TapTapMaker
+contract_version,0.1.0
+locale,zh-CN
+default_precision,2

@@ -1,0 +1,5 @@
+key,label,value,calc_key,calc_label,value_or_formula,note,key,label,value_or_formula,unit,format,precision,tolerance,description
+atk,攻击力(点),100,base_damage,基础伤害,=C2,,damage,预估伤害,=F5,点,integer,0,0,最终伤害估算
+mode,模式,普通,mode_multiplier,模式倍率,"=IF(C3=""克制"",1.5,1)",,rate,收益率,=J2/100-1,%,percent,2,0.0001,相对默认值收益率
+is_crit,是否暴击,FALSE,crit_multiplier,暴击倍率,=IF(C4=TRUE,2,1),,,,,,,,
+,,,final_damage,最终伤害,=F2*F3*F4,,,,,,,,

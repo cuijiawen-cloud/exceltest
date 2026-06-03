@@ -1,0 +1,65 @@
+# 01 Scenario Definition
+
+## Purpose
+
+Define when this skill should run and what success means.
+
+## Target Scenario
+
+Use this skill for:
+
+```text
+fixed-format Excel calculator -> UrhoX interactive tool
+```
+
+The source workbook is not a free-form spreadsheet. It is a calculator authored in Excel, with explicit user inputs, formula logic, user-visible outputs, and optional validation cases.
+
+## User Intent
+
+Typical requests:
+
+- make a calculator;
+- build a calculator;
+- 做个计算器;
+- 搓一个计算器;
+- convert this Excel calculator into an UrhoX interactive tool;
+- convert this Excel calculator into a web tool;
+- turn this Excel into a calculator page;
+- make this spreadsheet calculator usable in TapTapMaker;
+- generate a single HTML calculator from this workbook;
+- validate that the generated UrhoX interactive tool matches Excel.
+
+Trigger this skill whenever the user's goal is to create a calculator-like tool and the source of truth is, or can be shaped as, a fixed-format Excel workbook.
+
+## In Scope
+
+- Fixed-format `.xlsx` calculator workbooks.
+- Explicit input zone in columns `A:C`.
+- Formula and intermediate calculation zone in columns `D:G`.
+- Explicit output zone in columns `H:Z`.
+- Optional lookup tables in `Lookups`.
+- Optional test cases in `TestCases`.
+- UrhoX interactive tool output as `urhox-tool/`.
+
+## Out of Scope
+
+- Arbitrary spreadsheets without a calculator contract.
+- Workbooks that depend on VBA, macros, or external files.
+- Full Excel editor recreation.
+- Chart-only dashboards.
+- Multi-workbook financial models unless manually scoped.
+
+## Success Criteria
+
+A run is successful only when:
+
+- the workbook follows the input protocol;
+- a calculator model is produced;
+- an UrhoX interactive tool is generated;
+- formulas are preserved or safely translated;
+- validation passes within tolerance;
+- the report records the skill version and Git commit.
+
+## Default Product Positioning
+
+Treat this skill as a production converter, not a fuzzy reverse-engineering assistant. If the workbook is unclear, ask for the fixed format rather than guessing hidden meaning from layout or color.

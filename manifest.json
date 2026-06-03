@@ -1,0 +1,64 @@
+{
+  "name": "taptapmaker-excel-calculator",
+  "version": "0.1.0",
+  "entrypoint": "SKILL.md",
+  "workflow": [
+    {
+      "step": 1,
+      "name": "scenario_definition",
+      "reference": "references/01-scenario-definition.md"
+    },
+    {
+      "step": 2,
+      "name": "excel_input_protocol",
+      "reference": "references/02-excel-input-protocol.md"
+    },
+    {
+      "step": 3,
+      "name": "conversion_flow",
+      "reference": "references/03-conversion-flow.md"
+    },
+    {
+      "step": 4,
+      "name": "formula_rules",
+      "reference": "references/04-formula-rules.md"
+    },
+    {
+      "step": 5,
+      "name": "output_protocol",
+      "reference": "references/05-output-protocol.md"
+    },
+    {
+      "step": 6,
+      "name": "maker_git_invocation",
+      "reference": "references/06-maker-git-invocation.md"
+    }
+  ],
+  "runtime": {
+    "pull_mode": "refresh_on_invocation",
+    "preferred_ref": "main",
+    "cache_allowed": true,
+    "pin_commit_for_reproducibility": true
+  },
+  "references": [
+    "references/01-scenario-definition.md",
+    "references/02-excel-input-protocol.md",
+    "references/03-conversion-flow.md",
+    "references/04-formula-rules.md",
+    "references/05-output-protocol.md",
+    "references/06-maker-git-invocation.md"
+  ],
+  "templates": [
+    "assets/excel-template/Calculator.csv",
+    "assets/excel-template/Meta.csv",
+    "assets/excel-template/TestCases.csv"
+  ],
+  "scripts": [
+    "scripts/inspect_xlsx.py"
+  ],
+  "expected_outputs": [
+    "calculator-model.json",
+    "urhox-tool/",
+    "validation-report.md"
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "TapTapMaker Excel Calculator"
+  short_description: "Turn structured Excel calculators into UrhoX interactive tools."
+  default_prompt: "Convert this structured Excel calculator into an UrhoX interactive tool and validate the results."
