@@ -68,7 +68,7 @@ Field notes:
 - `skill_commit`: optional exact commit SHA for reproducible production generation.
 - `workbook_file`: path or uploaded file handle for the source workbook.
 - `output_mode`: `urhox_tool`; `single_html_preview` is allowed only for preview or debugging.
-- `strictness`: `preview` allows warnings; `production` blocks on contract, formula, and validation failures.
+- `strictness`: `preview` allows warnings; `production` blocks on color-zone contract, formula, and validation failures.
 - `formula_strategy`: `auto`, `engine`, or `manual_small_only`.
 - `theme`: Maker theme token or style preset.
 - `locale`: display locale; workbook `Meta.locale` wins when present.
@@ -91,7 +91,7 @@ The user request provides:
 input/calculator.xlsx
 ```
 
-Templates in `assets/excel-template/` are only blank structure examples. They are not the user's calculator.
+Templates in `assets/excel-template/` are only blank structure examples. They are not the user's calculator. For this experiment, the source workbook must use red fill for input cells, yellow fill for calculation cells, and green fill for output cells.
 
 ## Response Shape
 

@@ -2,7 +2,7 @@
 
 ## Phase 1: Inspect
 
-Read workbook metadata, sheet names, used ranges, formulas, named ranges, merged cells, comments, number formats, data validation, cached values, and the three fixed zones in the `Calculator` sheet.
+Read workbook metadata, sheet names, used ranges, formulas, named ranges, merged cells, comments, number formats, data validation, cached values, cell fill styles, and the three color zones in the `Calculator` sheet.
 
 Do not trust the file extension. If an uploaded file has a misleading extension such as `.txt` but the content is a valid `.xlsx` package, treat it as `.xlsx`.
 
@@ -23,6 +23,7 @@ Use these XML files to extract:
 - text labels from shared strings;
 - formulas;
 - sheet names and relationships;
+- cell style indexes and fill colors;
 - number formats and cached formula results when available.
 
 When available, run:
@@ -31,7 +32,7 @@ When available, run:
 python3 scripts/inspect_xlsx.py <workbook.xlsx> --out workbook-inspection.json
 ```
 
-The script performs low-level `.xlsx` ZIP/XML inspection with Python standard library only. Use its output as the starting point, then apply the fixed-zone rules in this document.
+The script performs low-level `.xlsx` ZIP/XML inspection with Python standard library only. Use its output as the starting point, then apply the fill-color zone rules in this document.
 
 Required output:
 
@@ -43,20 +44,20 @@ The inspection should list:
 
 - sheets found;
 - whether the `Calculator` sheet exists;
-- whether `A:C`, `D:G`, and `H:Z` can be parsed as input, calculation, and output zones;
+- whether red, yellow, and green fill colors can be parsed as input, calculation, and output zones;
 - formulas by sheet and cell;
-- raw cells by address, value, formula, and resolved text label;
+- raw cells by address, value, formula, resolved text label, style index, fill color, and inferred zone;
 - candidate unsupported features;
 - named ranges;
 - workbook-level warnings.
 
 ## Phase 2: Parse
 
-Parse the `Calculator` sheet zones:
+Parse the `Calculator` sheet zones by background fill:
 
-- `A:C` as inputs;
-- `D:G` as calculation formulas and intermediate values;
-- `H:Z` as outputs.
+- red-filled cells as inputs;
+- yellow-filled cells as calculation formulas and intermediate values;
+- green-filled cells as outputs.
 
 Then parse optional `Meta`, `Lookups`, `TestCases`, and `UI` sheets when present.
 
@@ -68,7 +69,7 @@ contract-parse.json
 
 The parse result should include normalized field definitions and all contract errors.
 
-When the workbook is parsed from raw XML, reconstruct the visible table from cell addresses and shared strings before applying the `A:C`, `D:G`, `H:Z` zone rules.
+When the workbook is parsed from raw XML, reconstruct the visible table from cell addresses, shared strings, and fill styles before applying the red/yellow/green zone rules.
 
 ## Phase 3: Model
 
@@ -95,9 +96,9 @@ Rules:
 - Preserve original cell references.
 - Preserve formulas as formula strings.
 - Preserve raw formula cells even if a later phase translates simple formulas into UrhoX Lua.
-- Track each input key to its column `C` value cell.
-- Track formulas in the calculation zone `D:G`.
-- Track each output key to its column `J` value cell or output formula.
+- Track each input key to its red-zone `value` cell.
+- Track formulas in the yellow calculation zone.
+- Track each output key to its green-zone `value_or_formula` cell or output formula.
 - Include formatting and unit metadata.
 - Include a short `formulaLogicSummary` only after formulas have been extracted, for example "multiply input A by B", "divide A by B", or "average intermediate results".
 
@@ -122,11 +123,11 @@ calculator.html
 
 Rules:
 
-- Generate the first UrhoX view from the input zone `A:C`.
+- Generate the first UrhoX view from the red input zone.
 - Allow users to manually enter or change input values.
 - Build the UI with UrhoX components such as `TextField` for inputs, `Button` for calculation, and `Label` for output display when those components are available.
 - Provide a clear calculate button.
-- After the user clicks calculate, run the calculation zone `D:G` and display output-zone values from `H:Z`.
+- After the user clicks calculate, run the yellow calculation zone and display green output-zone values.
 - Treat output-zone values as display-only; do not generate editable controls for outputs.
 - Do not display the calculation zone in the user-facing UrhoX UI.
 - Do not require the original Excel workbook at runtime.

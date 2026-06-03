@@ -1,15 +1,15 @@
 ---
 name: taptapmaker-excel-calculator
-description: Convert user-provided fixed-format Excel calculator workbooks into UrhoX interactive web tools through TapTapMaker. Use when the user says they want to make a calculator, build a calculator from Excel, convert an Excel calculator into an UrhoX interactive tool, web page, or Maker tool, or provides an Excel workbook with explicit inputs, calculation formulas, outputs, and validation cases.
+description: Convert user-provided color-zoned Excel calculator workbooks into UrhoX interactive web tools through TapTapMaker. Use when the user says they want to make a calculator, build a calculator from Excel, convert an Excel calculator into an UrhoX interactive tool, web page, or Maker tool, or provides an Excel workbook with red input cells, yellow calculation cells, green output cells, explicit formulas, and validation cases.
 ---
 
 # TapTapMaker Excel Calculator
 
 ## Goal
 
-Convert a user-provided fixed-format Excel calculator into an UrhoX interactive web tool while preserving the workbook's calculation behavior.
+Convert a user-provided color-zoned Excel calculator into an UrhoX interactive web tool while preserving the workbook's calculation behavior.
 
-This skill is intentionally not a general "any Excel to UrhoX" converter. It works best when the workbook follows the six-step contract below.
+This skill is intentionally not a general "any Excel to UrhoX" converter. It works best when the workbook follows the six-step contract below and marks calculator regions by background fill color.
 
 The source Excel workbook is supplied by the user at invocation time. The GitHub repository contains the skill instructions, templates, and helper scripts only; it should not contain the user's calculator workbook.
 
@@ -21,7 +21,7 @@ The source Excel workbook is supplied by the user at invocation time. The GitHub
 
 2. Validate the input protocol.
    - Read `references/02-excel-input-protocol.md`.
-   - Confirm the main calculator sheet uses `A:C` as input zone, `D:G` as calculation zone, and `H:Z` as output zone.
+   - Confirm the main calculator sheet uses red fill as the input zone, yellow fill as the calculation zone, and green fill as the output zone.
 
 3. Run the conversion flow.
    - Read `references/03-conversion-flow.md`.
@@ -42,8 +42,8 @@ The source Excel workbook is supplied by the user at invocation time. The GitHub
 
 ## Decision Gates
 
-- If the workbook is not the fixed calculator format, stop and ask the user to convert it to the input protocol.
-- If required input or output mappings are missing, stop and report the broken contract.
+- If the workbook is not the color-zoned calculator format, stop and ask the user to convert it to the input protocol.
+- If required color zones, input mappings, or output mappings are missing, stop and report the broken contract.
 - If formulas use blockers such as VBA, external workbook links, circular references, unsupported add-ins, or unsupported volatile behavior, stop unless the user approves a manual rewrite.
 - If validation fails, do not mark the generated calculator as production-ready.
 
@@ -59,4 +59,4 @@ validation-report.md
 
 ## Template Files
 
-Use the CSV files in `assets/excel-template/` as the first workbook template. Start from `Calculator.csv`, then add optional metadata or test-case sheets when needed.
+Use the files in `assets/excel-template/` as content sketches for the first workbook template. When turning the sketch into an `.xlsx`, apply red fill to input cells, yellow fill to calculation cells, and green fill to output cells; the CSV files themselves cannot store background colors.

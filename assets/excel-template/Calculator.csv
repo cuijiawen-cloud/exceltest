@@ -1,5 +1,9 @@
-key,label,value,calc_key,calc_label,value_or_formula,note,key,label,value_or_formula,unit,format,precision,tolerance,description
-atk,攻击力(点),100,base_damage,基础伤害,=C2,,damage,预估伤害,=F5,点,integer,0,0,最终伤害估算
-mode,模式,普通,mode_multiplier,模式倍率,"=IF(C3=""克制"",1.5,1)",,rate,收益率,=J2/100-1,%,percent,2,0.0001,相对默认值收益率
-is_crit,是否暴击,FALSE,crit_multiplier,暴击倍率,=IF(C4=TRUE,2,1),,,,,,,,
-,,,final_damage,最终伤害,=F2*F3*F4,,,,,,,,
+zone_fill,key,label,value_or_formula,unit,format,precision,tolerance,description,note
+red,atk,攻击力(点),100,,,,,,Apply red fill to input cells in the .xlsx workbook
+red,mode,模式,普通,,,,,,Apply red fill to input cells in the .xlsx workbook
+red,is_crit,是否暴击,FALSE,,,,,,Apply red fill to input cells in the .xlsx workbook
+yellow,base_damage,基础伤害,=<atk value cell>,,,,,,Apply yellow fill to calculation cells in the .xlsx workbook
+yellow,mode_multiplier,模式倍率,"=IF(<mode value cell>=""克制"",1.5,1)",,,,,,Apply yellow fill to calculation cells in the .xlsx workbook
+yellow,crit_multiplier,暴击倍率,=IF(<is_crit value cell>=TRUE,2,1),,,,,,Apply yellow fill to calculation cells in the .xlsx workbook
+yellow,final_damage,最终伤害,=<base_damage>*<mode_multiplier>*<crit_multiplier>,,,,,,Apply yellow fill to calculation cells in the .xlsx workbook
+green,damage,预估伤害,=<final_damage>,点,integer,0,0,最终伤害估算,Apply green fill to output cells in the .xlsx workbook

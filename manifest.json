@@ -1,6 +1,12 @@
 {
   "name": "taptapmaker-excel-calculator",
   "version": "0.1.0",
+  "zone_detection": {
+    "strategy": "cell_background_fill",
+    "input": "red",
+    "calculation": "yellow",
+    "output": "green"
+  },
   "entrypoint": "SKILL.md",
   "workflow": [
     {
@@ -49,6 +55,7 @@
     "references/06-maker-git-invocation.md"
   ],
   "templates": [
+    "assets/excel-template/README.md",
     "assets/excel-template/Calculator.csv",
     "assets/excel-template/Meta.csv",
     "assets/excel-template/TestCases.csv"

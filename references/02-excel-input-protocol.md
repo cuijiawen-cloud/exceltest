@@ -10,12 +10,12 @@ The required primary sheet is:
 Calculator
 ```
 
-The `Calculator` sheet must be split into three fixed column zones:
+The `Calculator` sheet is split into three zones by background fill color, not by column letters:
 
 ```text
-A:C   Input zone
-D:G   Calculation zone
-H:Z   Output zone
+red fill     Input zone
+yellow fill  Calculation zone
+green fill   Output zone
 ```
 
 Optional sheets:
@@ -27,32 +27,51 @@ TestCases
 UI
 ```
 
-Do not use color, merged cells, or visual position as the only machine-readable meaning. Maker should rely on the fixed column zones, row headers, keys, formulas, and cell references.
+Do not use `A:C`, `D:G`, `H:Z`, merged cells, or visual position as the machine-readable zone meaning. Maker should rely on background fill color, row headers, keys, formulas, and cell references.
 
-## Input Zone: A:C
+## Color Zone Detection
 
-Columns `A:C` define values that users can edit in the generated UrhoX interactive tool.
+Background fill is the only zone signal inside the `Calculator` sheet:
 
-Recommended header row:
+- Red background fill marks input cells that users can edit in the generated UrhoX interactive tool.
+- Yellow background fill marks calculation cells, intermediate formulas, lookup helpers, and reasoning steps.
+- Green background fill marks output cells shown to users in the generated UrhoX interactive tool.
+
+Rules:
+
+- Every production workbook must include at least one red input zone and one green output zone.
+- Yellow calculation zones are recommended whenever formulas or intermediate values exist.
+- Zone detection must read cell fill style from the workbook XML or spreadsheet API, not column position.
+- Header cells should use the same background fill as the rows they describe.
+- If a cell has no recognized red, yellow, or green fill, it is ignored for zone parsing unless referenced by a formula.
+- If a required field is split across multiple colors, stop and report a broken contract.
+- If a workbook uses theme or tinted colors that cannot be resolved to red, yellow, or green, report an ambiguous color mapping in `validation-report.md`.
+
+## Input Zone: Red Fill
+
+Red-filled cells define values that users can edit in the generated UrhoX interactive tool.
+
+Recommended header names inside a red zone:
 
 ```text
-A: key | B: label | C: value
+key | label | value
 ```
 
 Rules:
 
-- Column `A` is the stable input key.
-- Column `B` is the user-visible label.
-- Column `C` is the default value and runtime input cell.
-- Formulas should reference the input value cells in column `C`.
-- Do not put formula-only intermediate logic in `A:C`.
-- Use Excel data validation on column `C` for select-like inputs when possible.
+- `key` is the stable input key.
+- `label` is the user-visible label.
+- `value` is the default value and runtime input cell.
+- Formulas should reference the input `value` cells, not a fixed column.
+- Do not put formula-only intermediate logic in red input zones.
+- Use Excel data validation on the `value` cell for select-like inputs when possible.
 - Put units in the label when no separate unit metadata exists, for example `攻击力(点)`.
 
 Example:
 
 ```text
-A        | B          | C
+red fill
+key      | label      | value
 atk      | 攻击力(点) | 100
 mode     | 模式       | 普通
 is_crit  | 是否暴击   | FALSE
@@ -60,7 +79,7 @@ is_crit  | 是否暴击   | FALSE
 
 ## Input Type and Control Inference
 
-When no explicit `UI` sheet exists, infer input controls from column `C`.
+When no explicit `UI` sheet exists, infer input controls from the red-zone `value` cell.
 
 Inference priority:
 
@@ -101,62 +120,62 @@ Validation rules:
 - Do not coerce invalid input to zero silently.
 - If a type cannot be inferred confidently, use `text` and add a warning to `validation-report.md`.
 
-## Calculation Zone: D:G
+## Calculation Zone: Yellow Fill
 
-Columns `D:G` contain formulas, intermediate values, lookup helpers, and reasoning steps.
+Yellow-filled cells contain formulas, intermediate values, lookup helpers, and reasoning steps.
 
-Recommended header row:
+Recommended header names inside a yellow zone:
 
 ```text
-D: key | E: label | F: value_or_formula | G: note
+key | label | value_or_formula | note
 ```
 
 Rules:
 
 - Calculation cells are hidden from the final user-facing UrhoX UI by default.
-- Formulas in `D:G` may reference input values in column `C`.
-- Output cells in `H:Z` may reference formulas or values in `D:G`.
-- Keep important intermediate formulas in this zone instead of burying them inside output cells.
+- Formulas in yellow zones may reference red input value cells.
+- Green output cells may reference formulas or values in yellow calculation zones.
+- Keep important intermediate formulas in yellow zones instead of burying them inside output cells.
 - Avoid external workbook references, macros, and VBA.
 
 Example:
 
 ```text
-D              | E        | F                         | G
-base_damage    | 基础伤害 | =C3                       |
-mode_multiplier| 模式倍率 | =IF(C4="克制",1.5,1)      |
-final_damage   | 最终伤害 | =F3*F4                    |
+yellow fill
+key             | label    | value_or_formula      | note
+base_damage     | 基础伤害 | =<atk value cell>      |
+mode_multiplier | 模式倍率 | =IF(<mode cell>="克制",1.5,1) |
+final_damage    | 最终伤害 | =<base>*<multiplier>   |
 ```
 
-## Output Zone: H:Z
+## Output Zone: Green Fill
 
-Columns `H:Z` define results shown to users in the generated UrhoX interactive tool.
+Green-filled cells define results shown to users in the generated UrhoX interactive tool.
 
-Recommended header row:
+Recommended header names inside a green zone:
 
 ```text
-H: key | I: label | J: value_or_formula | K: unit | L: format | M: precision | N: tolerance | O: description
+key | label | value_or_formula | unit | format | precision | tolerance | description
 ```
-
-Columns `P:Z` are reserved for future display metadata.
 
 Rules:
 
-- Column `H` is the stable output key.
-- Column `I` is the user-visible label.
-- Column `J` is the output value cell. It may contain a formula or reference a calculation-zone cell.
-- Column `K` stores the output unit when applicable.
-- Column `L` should be one of `integer`, `number`, `percent`, `currency`, `text`.
-- Column `M` controls display precision.
-- Column `N` controls validation tolerance.
-- Only rows with a non-empty output key in column `H` are exposed as outputs.
+- `key` is the stable output key.
+- `label` is the user-visible label.
+- `value_or_formula` is the output value cell. It may contain a formula or reference a yellow calculation-zone cell.
+- `unit` stores the output unit when applicable.
+- `format` should be one of `integer`, `number`, `percent`, `currency`, `text`.
+- `precision` controls display precision.
+- `tolerance` controls validation tolerance.
+- Only rows with a non-empty output key in a green zone are exposed as outputs.
 
 Example:
 
 ```text
-H       | I        | J   | K | L       | M | N
-damage  | 预估伤害 | =F5 | 点 | integer | 0 | 0
-rate    | 收益率   | =J3/100-1 | % | percent | 2 | 0.0001
+green fill
+key     | label    | value_or_formula | unit | format  | precision | tolerance
+damage  | 预估伤害 | =<final_damage>   | 点   | integer | 0         | 0
+rate    | 收益率   | =<rate_formula>   | %    | percent | 2         | 0.0001
 ```
 
 ## Meta

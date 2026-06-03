@@ -46,12 +46,12 @@ Do not treat `calculator.html` as the final production deliverable unless the us
 
 Behavior requirements:
 
-- the first UrhoX view is generated from the input zone `A:C`;
+- the first UrhoX view is generated from the red input zone;
 - input values are editable manually;
 - a calculate action triggers calculation;
 - outputs are displayed only after the user clicks calculate;
 - outputs are read-only display values and must not be editable;
-- the calculation zone `D:G` is not shown in the user-facing UrhoX UI;
+- the yellow calculation zone is not shown in the user-facing UrhoX UI;
 - units are visible beside values;
 - invalid input states are clear;
 - default values match the workbook;
@@ -83,10 +83,10 @@ output value -> Label
 
 Rules:
 
-- Create one editable `TextField` or equivalent input component for each input-zone row.
+- Create one editable `TextField` or equivalent input component for each red input-zone row.
 - Create one calculate `Button`.
-- Create one read-only `Label` or equivalent display component for each output-zone row.
-- Keep calculation-zone logic inside Lua or the calculator runtime; do not create visible controls for it.
+- Create one read-only `Label` or equivalent display component for each green output-zone row.
+- Keep yellow calculation-zone logic inside Lua or the calculator runtime; do not create visible controls for it.
 - Wire the calculate button to read input values, execute the translated formulas or formula engine, then update output labels.
 
 ## main.lua Structure
